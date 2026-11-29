@@ -149,6 +149,14 @@ major version 69, so anything earlier cannot compile against it.
 ./gradlew :alex-mcguire-plugin:buildPlugin  # zip in build/distributions, install from disk
 ```
 
+From 2026.3 each IDE wants to know where every installed plugin updates from, and warns about a
+plugin installed from disk that it cannot place. So `buildPlugin` also writes `updatePlugins.xml` at
+the repo root, a custom plugin repository listing the zip it just built. It is not committed, as it
+holds this machine's absolute path. Each IDE has `file:///Users/alex/repos/intellij-plugins/updatePlugins.xml`
+under Settings -> Plugins -> gear -> Manage Plugin Repositories, and "Initialize Missing Plugin
+Update Sources" (Find Action) attaches the installed plugin to it. Bumping `version` and rebuilding
+then shows up as an ordinary plugin update.
+
 ### Version pins to review on an IDE upgrade
 
 `alex-mcguire-plugin/build.gradle.kts` pins `intellijIdeaUltimate("262.10315.125")` and
